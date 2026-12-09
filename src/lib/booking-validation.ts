@@ -51,4 +51,18 @@ export function createBookingSchema(today = getBookingToday()) {
     });
 }
 
+export function createRestaurantSchema() {
+  return z.object({
+    guestName: z.string().trim().min(1, "Enter your name").max(100, "Name is too long"),
+    phoneNumber: z
+      .string()
+      .trim()
+      .min(1, "Enter a phone number")
+      .max(20, "Phone number is too long")
+      .refine(isValidPhoneNumber, "Enter a valid phone number"),
+    message: z.string().trim().max(1000, "Keep your message under 1,000 characters").default(""),
+  });
+}
+
 export type BookingEnquiryInput = z.infer<ReturnType<typeof createBookingSchema>>;
+export type RestaurantEnquiryInput = z.infer<ReturnType<typeof createRestaurantSchema>>;

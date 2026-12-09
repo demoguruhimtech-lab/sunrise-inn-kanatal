@@ -54,6 +54,31 @@ export type Database = {
         }
         Relationships: []
       }
+      restaurant_enquiries: {
+        Row: {
+          created_at: string
+          guest_name: string
+          id: string
+          message: string
+          phone_number: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          guest_name: string
+          id?: string
+          message?: string
+          phone_number: string
+        }
+        Update: {
+          created_at?: string
+          guest_name?: string
+          id?: string
+          message?: string
+          phone_number?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

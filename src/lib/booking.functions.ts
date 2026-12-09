@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { createBookingSchema } from "@/lib/booking-validation";
+import { createBookingSchema, createRestaurantSchema } from "@/lib/booking-validation";
 
 export const saveBookingEnquiry = createServerFn({ method: "POST" })
   .inputValidator((input) => createBookingSchema().parse(input))
@@ -19,6 +19,23 @@ export const saveBookingEnquiry = createServerFn({ method: "POST" })
 
     if (error) {
       throw new Error("We couldn't save your enquiry. Please try again or call the hotel.");
+    }
+
+    return { saved: true };
+  });
+
+export const saveRestaurantEnquiry = createServerFn({ method: "POST" })
+  .inputValidator((input) => createRestaurantSchema().parse(input))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("restaurant_enquiries").insert({
+      guest_name: data.guestName,
+      phone_number: data.phoneNumber,
+      message: data.message,
+    });
+
+    if (error) {
+      throw new Error("We couldn't save your dining enquiry. Please try again or call the hotel.");
     }
 
     return { saved: true };

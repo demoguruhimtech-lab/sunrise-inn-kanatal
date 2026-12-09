@@ -81,14 +81,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Hotel Sunrise Inn & Restaurant Kanatal | Stay in Uttarakhand" },
+      { name: "description", content: "Discover Hotel Sunrise Inn & Restaurant in Kanatal, Chamba, Uttarakhand. Explore comfortable accommodation, restaurant enquiries, beautiful mountain surroundings, and convenient location information." },
+      { name: "author", content: "Hotel Sunrise Inn & Restaurant" },
+      { property: "og:title", content: "Hotel Sunrise Inn & Restaurant Kanatal | Stay in Uttarakhand" },
+      { property: "og:description", content: "A welcoming mountain stay with comfortable accommodation, an on-site restaurant, and beautiful Himalayan surroundings in Kanatal." },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Hotel Sunrise Inn & Restaurant Kanatal" },
+      { name: "twitter:description", content: "A welcoming mountain stay in Kanatal, Chamba, Uttarakhand." },
     ],
     links: [
       {
@@ -109,6 +111,31 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Hotel",
+              name: "Hotel Sunrise Inn & Restaurant",
+              telephone: "+919528130471",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Jaripani, Chamba - Mussoorie Rd, near Kantal, Jadipani",
+                addressLocality: "Chamba",
+                addressRegion: "Uttarakhand",
+                postalCode: "249145",
+                addressCountry: "IN",
+              },
+              geo: {
+                "@type": "GeoCoordinates",
+                latitude: 30.400744974640833,
+                longitude: 78.35006831118751,
+              },
+              hasMap: "https://maps.app.goo.gl/8v7Zh5T6YiaBEQ3u7",
+            }),
+          }}
+        />
       </head>
       <body>
         {children}
