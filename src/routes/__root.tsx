@@ -82,15 +82,29 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Hotel Sunrise Inn & Restaurant Kanatal | Stay in Uttarakhand" },
-      { name: "description", content: "Discover Hotel Sunrise Inn & Restaurant in Kanatal, Chamba, Uttarakhand. Explore comfortable accommodation, restaurant enquiries, beautiful mountain surroundings, and convenient location information." },
+      {
+        name: "description",
+        content:
+          "Discover Hotel Sunrise Inn & Restaurant in Kanatal, Chamba, Uttarakhand. Explore comfortable accommodation, restaurant enquiries, beautiful mountain surroundings, and convenient location information.",
+      },
       { name: "author", content: "Hotel Sunrise Inn & Restaurant" },
-      { property: "og:title", content: "Hotel Sunrise Inn & Restaurant Kanatal | Stay in Uttarakhand" },
-      { property: "og:description", content: "A welcoming mountain stay with comfortable accommodation, an on-site restaurant, and beautiful Himalayan surroundings in Kanatal." },
+      {
+        property: "og:title",
+        content: "Hotel Sunrise Inn & Restaurant Kanatal | Stay in Uttarakhand",
+      },
+      {
+        property: "og:description",
+        content:
+          "A welcoming mountain stay with comfortable accommodation, an on-site restaurant, and beautiful Himalayan surroundings in Kanatal.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Hotel Sunrise Inn & Restaurant Kanatal" },
-      { name: "twitter:description", content: "A welcoming mountain stay in Kanatal, Chamba, Uttarakhand." },
+      {
+        name: "twitter:description",
+        content: "A welcoming mountain stay in Kanatal, Chamba, Uttarakhand.",
+      },
     ],
     links: [
       {

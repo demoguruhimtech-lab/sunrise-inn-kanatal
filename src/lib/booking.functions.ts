@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { createBookingSchema, createRestaurantSchema } from "@/lib/booking-validation";
 
 export const saveBookingEnquiry = createServerFn({ method: "POST" })
-  .inputValidator((input) => createBookingSchema().parse(input))
+  .validator((input) => createBookingSchema().parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("booking_enquiries").insert({
@@ -25,7 +25,7 @@ export const saveBookingEnquiry = createServerFn({ method: "POST" })
   });
 
 export const saveRestaurantEnquiry = createServerFn({ method: "POST" })
-  .inputValidator((input) => createRestaurantSchema().parse(input))
+  .validator((input) => createRestaurantSchema().parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("restaurant_enquiries").insert({

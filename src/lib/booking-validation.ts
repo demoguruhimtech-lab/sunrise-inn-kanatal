@@ -29,7 +29,11 @@ export function createBookingSchema(today = getBookingToday()) {
       checkOut: z.iso.date({ error: "Choose a valid check-out date" }),
       adults: z.coerce.number().int().min(1, "At least one adult is required"),
       children: z.coerce.number().int().min(0, "Enter zero or more children"),
-      roomPreference: z.string().trim().max(120, "Keep room preferences under 120 characters").default(""),
+      roomPreference: z
+        .string()
+        .trim()
+        .max(120, "Keep room preferences under 120 characters")
+        .default(""),
       message: z.string().trim().max(1000, "Keep your message under 1,000 characters").default(""),
     })
     .superRefine((booking, context) => {
